@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" color="oklch(89.7% 0.196 126.665)">
+  <defs>
+    <linearGradient id="trail" x1="30%" x2="75%">
+      <stop stop-color="currentColor" stop-opacity="0" />
+      <stop offset="1" stop-color="currentColor" stop-opacity="0.65" />
+    </linearGradient>
+    <radialGradient id="ball" cx="35%" cy="24%" r="80%">
+      <stop stop-color="#efffb8" />
+      <stop offset="0.55" stop-color="currentColor" />
+      <stop offset="1" stop-color="#65a30d" />
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-28 187 127)">
+    <path
+      d="M27 64H187 M-20 86H187 M-55 108H187 M-25 130H187 M18 152H187 M48 174H187"
+      fill="none" stroke="url(#trail)" stroke-width="8"
+    />
+    <circle cx="187" cy="127" r="104" fill="url(#ball)" />
+    <g fill="none" stroke="#152613">
+      <path d="M187 23C107 56 107 198 187 231" stroke-width="4" />
+      <path
+        d="M187 23C87 56 87 198 187 231 M187 23C127 56 127 198 187 231"
+        stroke-width="3" stroke-dasharray="7 5"
+      />
+    </g>
+  </g>
+</svg>
