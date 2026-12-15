@@ -1,6 +1,6 @@
-# IPL Fantasy
+# GullyDraft
 
-[![CI status on main](https://github.com/navinrtnk/ipl-fantasy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/navinrtnk/ipl-fantasy/actions/workflows/ci.yml)
+[![CI status on main](https://github.com/navinrtnk/gullydraft/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/navinrtnk/gullydraft/actions/workflows/ci.yml)
 
 I'm building a mobile-friendly fantasy cricket app for the 2027 IPL season. The goal is to draft a squad with friends, manage it all season and see who's ahead while the matches are on.
 

@@ -13,7 +13,7 @@ export default function App() {
       <header className="hero">
         <div>
           <p className="season">2027 season</p>
-          <h1>IPL Fantasy</h1>
+          <h1>GullyDraft</h1>
           <p className="tagline">Draft a squad and play head to head with friends.</p>
         </div>
         <img src={cricketBall} alt="" />
