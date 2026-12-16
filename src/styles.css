@@ -1,53 +1,134 @@
 @import "tailwindcss";
+@import "./theme.css";
 
-body {
-  @apply text-slate-50;
-  background: radial-gradient(ellipse at 75% 25%, #18362d, transparent 60%) #091217;
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-page text-foreground;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }
 
+/* Only the content scrolls, keeping the header and navigation in view. */
 .app {
-  @apply mx-auto grid min-h-svh max-w-6xl content-center;
-  padding: 2.5rem clamp(1.5rem, 6vw, 3rem);
-  gap: clamp(2.5rem, 5vw, 4rem);
+  @apply grid h-dvh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
-.hero {
-  @apply flex flex-col-reverse items-center gap-6 text-center;
-  @apply md:flex-row md:justify-between md:text-left;
+.app-header {
+  @apply grid grid-cols-[1fr_auto] items-center bg-surface;
+}
+
+.brand {
+  @apply flex min-h-15 items-center gap-1.5 pl-3 text-xl font-extrabold tracking-tighter;
+}
+
+.brand img {
+  @apply w-10;
 }
 
 .season {
-  @apply text-sm font-bold uppercase text-lime-300;
-  letter-spacing: 0.2em;
+  @apply flex items-center gap-2 pr-gutter text-xs font-semibold text-muted sm:text-sm;
 }
 
-.hero h1 {
-  @apply my-4 font-black tracking-tighter;
-  font-size: clamp(3rem, 1rem + 7vw, 6rem);
-  line-height: 1;
+.app-header h1 {
+  @apply col-span-full row-start-2 bg-page px-gutter pt-5 text-2xl font-bold tracking-tight;
+  @apply border-t border-divider;
 }
 
-.tagline {
-  @apply text-balance text-lg text-slate-300 sm:text-xl;
+.app > nav {
+  @apply row-start-3 grid grid-cols-5 border-t border-divider bg-surface px-1 pt-2;
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
 }
 
-.hero img {
-  width: clamp(12rem, 33vw, 20rem);
+.nav-link {
+  @apply flex shrink-0 min-h-touch min-w-touch cursor-pointer flex-col items-center justify-center;
+  @apply gap-1 rounded-lg py-2 text-[0.6875rem] font-medium text-muted hover:text-foreground;
+}
+
+.nav-link[aria-current="page"] {
+  @apply bg-accent-soft font-bold text-accent;
+}
+
+.app > main {
+  @apply flex flex-col gap-section overflow-y-auto px-gutter py-5;
+}
+
+@media (width >= 48rem) {
+  .app {
+    --spacing-gutter: max(4vw, (100vw - var(--spacing-sidebar) - 64rem) / 2);
+    grid-template-columns: var(--spacing-sidebar) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .app-header {
+    @apply col-span-full border-b border-divider;
+    grid-template-columns: var(--spacing-sidebar) 1fr auto;
+  }
+
+  .app-header h1 {
+    @apply col-auto row-auto border-0 bg-transparent py-6 text-3xl;
+  }
+
+  .app > nav {
+    @apply row-start-2 flex flex-col gap-2 overflow-y-auto border-t-0 border-r px-4 py-6;
+  }
+
+  .nav-link {
+    @apply flex-row justify-start gap-3 px-4 py-3 text-base;
+  }
+
+  .app > main {
+    @apply py-section;
+  }
+}
+
+/* Preseason */
+.preview {
+  @apply rounded-2xl bg-pine px-4 pt-9 text-center text-white sm:pt-12;
+  padding-bottom: clamp(7rem, 17vw, 10rem);
+  background-image: url("./assets/stadium.svg"), radial-gradient(ellipse at bottom, var(--color-field), transparent 75%);
+  background-position: center bottom;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+}
+
+.status {
+  @apply text-xs font-bold uppercase tracking-label text-lime;
+}
+
+.preview h2 {
+  @apply mt-3 mb-2 text-display font-extrabold tracking-tight;
+}
+
+.preview p:last-child {
+  @apply mx-auto max-w-[min(76%,24rem)] text-sm text-balance text-accent-soft sm:text-base;
+  min-height: 2lh;
+}
+
+.format h2 {
+  @apply mb-4 text-lg font-bold tracking-tight sm:text-xl;
 }
 
 .league-details {
-  @apply grid grid-cols-2 gap-y-6 text-center sm:grid-cols-4;
-  @apply border-t border-white/20 pt-8;
+  @apply grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-divider bg-divider sm:grid-cols-4;
 }
 
 .league-details div {
-  @apply flex flex-col-reverse gap-1;
+  @apply flex flex-col-reverse items-center gap-1 bg-surface py-5 sm:py-7;
 }
 
 .league-details dt {
-  @apply text-sm text-slate-300 sm:text-base;
+  @apply text-sm text-muted;
 }
 
 .league-details dd {
-  @apply text-4xl font-bold tracking-tight;
+  @apply text-3xl font-bold tracking-tight tabular-nums;
 }

@@ -1,4 +1,29 @@
-import cricketBall from './assets/cricket-ball.svg'
+import { useState } from 'react'
+import AppLayout from './components/AppLayout'
+import type { Page } from './components/Navigation'
+
+const previews = {
+  Matchup: {
+    title: 'Waiting for the draft',
+    description: 'Your first opponent will appear here after the draft.',
+  },
+  'My Team': {
+    title: 'Your squad',
+    description: 'Once you draft your players, you can pick your starting eight here.',
+  },
+  Players: {
+    title: 'Player pool',
+    description: 'This is where you’ll compare players and see who’s available.',
+  },
+  Fixtures: {
+    title: 'Season schedule',
+    description: 'The 2027 IPL fixtures will appear here, grouped by fantasy round.',
+  },
+  League: {
+    title: 'League standings',
+    description: 'Once play begins, you’ll see how all eight managers stack up.',
+  },
+}
 
 const leagueDetails = [
   { label: 'Managers', value: 8 },
@@ -7,18 +32,10 @@ const leagueDetails = [
   { label: 'Bench', value: 4 },
 ]
 
-export default function App() {
+function LeagueFormat() {
   return (
-    <main className="app">
-      <header className="hero">
-        <div>
-          <p className="season">2027 season</p>
-          <h1>GullyDraft</h1>
-          <p className="tagline">Draft a squad and play head to head with friends.</p>
-        </div>
-        <img src={cricketBall} alt="" />
-      </header>
-
+    <section className="format">
+      <h2>League format</h2>
       <dl className="league-details">
         {leagueDetails.map(({ label, value }) => (
           <div key={label}>
@@ -27,6 +44,23 @@ export default function App() {
           </div>
         ))}
       </dl>
-    </main>
+    </section>
+  )
+}
+
+export default function App() {
+  const [page, setPage] = useState<Page>('Matchup')
+  const preview = previews[page]
+
+  return (
+    <AppLayout page={page} onNavigate={setPage}>
+      <section className="preview">
+        <p className="status">Preseason</p>
+        <h2>{preview.title}</h2>
+        <p>{preview.description}</p>
+      </section>
+
+      {(page === 'Matchup' || page === 'League') && <LeagueFormat />}
+    </AppLayout>
   )
 }

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" fill="none">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ecffba" stop-opacity=".55" />
+      <stop offset=".35" stop-color="#a4f4bd" stop-opacity=".14" />
+      <stop offset="1" stop-color="#8dffd5" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="grass" x2="0" y2="1">
+      <stop stop-color="#508a4a" />
+      <stop offset="1" stop-color="#143f35" />
+    </linearGradient>
+    <pattern id="bulbs" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="4.5" cy="4.5" r="3.2" fill="#f7ffdb" />
+    </pattern>
+    <pattern id="seats" width="61" height="11" patternUnits="userSpaceOnUse" fill="#a1dcbd">
+      <path d="M1 1h4v2H1zM19 2h2v2h-2zM9 8h3v2H9zM39 6h5v2h-5zM54 1h3v2h-3z" />
+    </pattern>
+    <g id="tower">
+      <path d="M79 209l8-100 8 100m-14-24 12-14-10-11 8-13-6-11" stroke="#08231f" stroke-width="4" />
+      <circle cx="87" cy="98" r="97" fill="url(#glow)" />
+      <g transform="translate(51 73) rotate(-20 36 22)">
+        <rect width="72" height="45" fill="url(#bulbs)" />
+      </g>
+    </g>
+  </defs>
+
+  <use href="#tower" />
+  <use href="#tower" transform="translate(1000) scale(-1 1)" />
+
+  <!-- Stands and boundary rope -->
+  <path d="M0 177Q500 266 1000 177V340H0Z" fill="#0a2624" />
+  <path d="M0 177Q500 266 1000 177V340H0Z" fill="url(#seats)" opacity=".4" />
+  <path d="M0 177Q500 266 1000 177M0 218Q500 273 1000 218" stroke="#75ca9f" stroke-width="3" opacity=".5" />
+  <ellipse cx="500" cy="347" rx="640" ry="82" fill="url(#grass)" stroke="#a0d98a" stroke-width="2" />
+  <path d="M0 315Q500 222 1000 315" stroke="#d0f68b" stroke-dasharray="16 3" stroke-width="3" />
+
+  <!-- Pitch, crease and wicket -->
+  <path d="M0 340l330-65h40l-190 65m640 0-190-65h40l330 65" fill="#97cc68" opacity=".18" />
+  <path d="M403 340l63-57h68l63 57" fill="#c5c482" opacity=".8" />
+  <path d="M445 292h110m-117 27h124" stroke="#f3ffdd" stroke-width="2" />
+  <path d="M491 313v-40h18v40m-9-40v40" stroke="#ffefb8" stroke-width="4" />
+</svg>

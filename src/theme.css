@@ -1,0 +1,29 @@
+@theme static {
+  /* Surfaces and dividers */
+  --color-page: #f8faf9;
+  --color-surface: #ffffff;
+  --color-accent-soft: #dff4e8;
+  --color-divider: #bed3ca;
+
+  /* Text and matchup colors */
+  --color-foreground: #102d26;
+  --color-muted: #49645b;
+  --color-accent: #076744;
+  --color-opponent: #ad451c;
+
+  /* Stadium */
+  --color-pine: #0d3029;
+  --color-field: #356e43;
+  --color-lime: #c0fa72;
+
+  /* Typography */
+  --text-display: clamp(1.625rem, 4vw, 2.75rem);
+  --text-display--line-height: 1.15;
+  --tracking-label: 0.12em;
+
+  /* Layout and controls */
+  --spacing-sidebar: 14rem;
+  --spacing-gutter: clamp(1rem, 4vw, 3rem);
+  --spacing-section: clamp(1.5rem, 4vw, 2.5rem);
+  --spacing-touch: 2.75rem;
+}
