@@ -1,19 +1,16 @@
-import type { ReactNode } from 'react'
+import { matchPath, Outlet, useLocation } from 'react-router'
+import { routes } from '../routes'
 import Header from './Header'
-import Navigation, { type Page } from './Navigation'
+import Navigation from './Navigation'
 
-type AppLayoutProps = {
-  page: Page
-  onNavigate: (page: Page) => void
-  children: ReactNode
-}
-
-export default function AppLayout({ page, onNavigate, children }: AppLayoutProps) {
+export default function AppLayout() {
+  const { pathname } = useLocation()
+  const route = routes.find(({ path }) => matchPath(path, pathname))
   return (
     <div className="app">
-      <Header title={page} />
-      <Navigation page={page} onNavigate={onNavigate} />
-      <main key={page}>{children}</main>
+      <Header title={route?.label ?? '404'} />
+      <Navigation activePath={route?.path} />
+      <main key={pathname}><Outlet /></main>
     </div>
   )
 }

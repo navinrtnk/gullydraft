@@ -1,34 +1,23 @@
-import { CalendarDays, Shirt, Swords, Trophy, UsersRound } from 'lucide-react'
-
-const pages = [
-  { label: 'Matchup', icon: Swords },
-  { label: 'My Team', icon: Shirt },
-  { label: 'Players', icon: UsersRound },
-  { label: 'Fixtures', icon: CalendarDays },
-  { label: 'League', icon: Trophy },
-] as const
-
-export type Page = (typeof pages)[number]['label']
+import { Link } from 'react-router'
+import { routes } from '../routes'
 
 type NavigationProps = {
-  page: Page
-  onNavigate: (page: Page) => void
+  activePath?: string
 }
 
-export default function Navigation({ page, onNavigate }: NavigationProps) {
+export default function Navigation({ activePath }: NavigationProps) {
   return (
     <nav aria-label="Main">
-      {pages.map(({ label, icon: Icon }) => (
-        <button
-          key={label}
-          type="button"
+      {routes.map(({ label, path, icon: Icon }) => (
+        <Link
+          key={path}
+          to={path}
           className="nav-link"
-          aria-current={page === label ? 'page' : undefined}
-          onClick={() => onNavigate(label)}
+          aria-current={activePath === path ? 'page' : undefined}
         >
           <Icon aria-hidden="true" size={21} />
           {label}
-        </button>
+        </Link>
       ))}
     </nav>
   )
